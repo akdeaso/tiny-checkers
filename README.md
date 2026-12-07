@@ -19,3 +19,6 @@ Built for the [Tiny Checkers bounty on make.fun](https://make.fun/bounty/tiny-ch
 ## Local practice results
 Mean Elo 1,247 over 3 practice trials (kit env, official scorer); the house
 baseline (checkers-lite, 7 plies) measured 448 on the same harness on 2026-12-07.
+
+## Engine design
+The board is held as 36-bit bitboards over the 32 dark squares, padded so every diagonal step is a shift by 4 or 5. The search is an iterative-deepening negamax with principal-variation search, and capture sequences are extended past the depth limit so a leaf is never mid-capture. A transposition table and history ordering put the likeliest best move first. Each game has a fixed work-unit budget shared out across its moves, so every move is deterministic and replay-identical.
