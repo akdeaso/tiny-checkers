@@ -22,7 +22,9 @@ Mean Elo **1,344** over 3 practice trials (kit env, official scorer), plus 1,341
 fresh trial 4: trial-0 1,383 (4W/17D/3L), trial-1 1,353 (5W/15D/4L),
 trial-2 1,297 (3W/18D/3L), trial-4 1,341 (3W/18D/3L). The v1 engine measured
 1,247 on the same trials; the house baseline (checkers-lite, 7 plies) measured
-448 on the same harness on 2026-12-07.
+448 on the same harness on 2026-12-07. Live board (2026-12-07 16:27 WIB):
+rank-10 threshold Elo 1,640, v1's live practice Elo 1,150 — v2 is queued for
+submission on 2026-12-08 07:05 WIB (daily UTC submission cap).
 
 ## Engine design
 The board is held as 36-bit bitboards over the 32 dark squares, padded so every diagonal step is a shift by 4 or 5. The search is an iterative-deepening negamax with principal-variation search, and capture sequences are extended past the depth limit so a leaf is never mid-capture. A transposition table and history ordering put the likeliest best move first. Each game has a fixed work-unit budget shared out across its moves, so every move is deterministic and replay-identical.
